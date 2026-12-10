@@ -1,0 +1,1213 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#070b1e">
+    <title>MNB | Avocat - Carte NFC Digitale</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark-1: #070b1e;
+            --bg-dark-2: #0f1b3d;
+            --ai-cyan: #00f2fe;
+            --ai-blue: #4facfe;
+            --ai-purple: #7c3aed;
+            --ai-gradient: linear-gradient(135deg, #00f2fe 0%, #4facfe 48%, #7c3aed 100%);
+
+            --page-bg: #eef2f6;
+            --card-bg: #ffffff;
+            --surface-soft: #f8fafc;
+            --surface-hover: #ffffff;
+            --text-main: #0f172a;
+            --text-muted: #64748b;
+            --border-light: #e2e8f0;
+            --icon-dark-1: #090e24;
+            --icon-dark-2: #172554;
+            --shell-border: #0f172a;
+        }
+
+        html[data-theme="dark"] {
+            --page-bg: #050814;
+            --card-bg: #0c1326;
+            --surface-soft: #131d38;
+            --surface-hover: #182547;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --border-light: #22325c;
+            --icon-dark-1: #1e293b;
+            --icon-dark-2: #334155;
+            --shell-border: #1e293b;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', 'Cairo', sans-serif;
+            background: radial-gradient(circle at 15% 15%, rgba(0, 242, 254, 0.14), transparent 45%),
+                        radial-gradient(circle at 85% 85%, rgba(124, 58, 237, 0.14), transparent 45%),
+                        var(--page-bg);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: var(--text-main);
+            transition: background-color 0.25s ease, color 0.25s ease;
+        }
+
+        html[lang="ar"] body {
+            font-family: 'Cairo', 'Plus Jakarta Sans', sans-serif;
+        }
+
+        .ico {
+            width: 1em;
+            height: 1em;
+            display: inline-block;
+            flex-shrink: 0;
+            vertical-align: middle;
+        }
+
+        .card-shell {
+            width: 100%;
+            max-width: 430px;
+            min-height: 100vh;
+            background: var(--card-bg);
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            box-shadow: 0 28px 60px -15px rgba(7, 11, 30, 0.25);
+            transition: background-color 0.25s ease;
+        }
+
+        @media (min-width: 460px) {
+            .card-shell {
+                min-height: 850px;
+                border-radius: 38px;
+                border: 10px solid var(--shell-border);
+                margin: 20px auto;
+            }
+        }
+
+        /* الجزء العلوي المائل بألوان الذكاء الاصطناعي */
+        .hero-header {
+            background: linear-gradient(155deg, var(--bg-dark-1) 0%, var(--bg-dark-2) 65%, #162454 100%);
+            padding: 20px 18px 76px;
+            position: relative;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        .hero-header::before {
+            content: "";
+            position: absolute;
+            width: 280px;
+            height: 280px;
+            top: -90px;
+            right: -70px;
+            background: radial-gradient(circle, rgba(0, 242, 254, 0.24) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .hero-header::after {
+            content: "";
+            position: absolute;
+            width: 260px;
+            height: 260px;
+            bottom: -40px;
+            left: -80px;
+            background: radial-gradient(circle, rgba(124, 58, 237, 0.28) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .top-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6px;
+            position: relative;
+            z-index: 4;
+            margin-bottom: 20px;
+        }
+
+        .top-save-btn {
+            background: var(--ai-gradient);
+            color: #070b1e;
+            border: none;
+            border-radius: 999px;
+            padding: 8px 13px;
+            font-size: 12px;
+            font-weight: 800;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            cursor: pointer;
+            box-shadow: 0 6px 18px rgba(0, 242, 254, 0.35);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .top-save-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 22px rgba(0, 242, 254, 0.45);
+        }
+
+        .top-save-btn:active {
+            transform: scale(0.97);
+        }
+
+        .top-save-btn .ico {
+            font-size: 14px;
+        }
+
+        .top-controls {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .theme-toggle-btn {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.12);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #ffffff;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 13px;
+            transition: transform 0.2s ease, background-color 0.2s ease;
+        }
+
+        .theme-toggle-btn:hover {
+            background: rgba(255, 255, 255, 0.22);
+            transform: translateY(-1px);
+        }
+
+        .lang-switcher {
+            display: inline-flex;
+            background: rgba(255, 255, 255, 0.12);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 999px;
+            padding: 3px;
+            gap: 2px;
+        }
+
+        .lang-btn {
+            background: transparent;
+            border: none;
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 10.5px;
+            font-weight: 700;
+            padding: 4px 8px;
+            border-radius: 999px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .lang-btn.active {
+            background: #ffffff;
+            color: #070b1e;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        /* إطار صورة المحامي Logo.jpg بدون شارة التحقق */
+        .avatar-box {
+            position: relative;
+            width: 142px;
+            height: 142px;
+            margin: 0 auto;
+            z-index: 4;
+        }
+
+        .avatar-ring {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            padding: 4px;
+            background: var(--ai-gradient);
+            box-shadow: 0 12px 30px rgba(0, 242, 254, 0.32);
+        }
+
+        .avatar-img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid var(--bg-dark-1);
+            background: #0d1b3e;
+        }
+
+        .wave-bottom {
+            position: absolute;
+            bottom: -1px;
+            left: 0;
+            width: 100%;
+            line-height: 0;
+            z-index: 3;
+        }
+
+        .wave-bottom svg {
+            display: block;
+            width: 100%;
+            height: 48px;
+        }
+
+        .wave-path {
+            fill: var(--card-bg);
+            transition: fill 0.25s ease;
+        }
+
+        .card-body {
+            flex: 1;
+            padding: 6px 20px 22px;
+            background: var(--card-bg);
+            position: relative;
+            z-index: 4;
+            transition: background-color 0.25s ease;
+        }
+
+        .identity-block {
+            text-align: center;
+            margin-bottom: 18px;
+        }
+
+        .name-heading {
+            font-size: 27px;
+            font-weight: 800;
+            color: var(--text-main);
+            letter-spacing: -0.4px;
+            margin-bottom: 5px;
+        }
+
+        .role-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 5px 18px;
+            border-radius: 999px;
+            font-size: 14px;
+            font-weight: 700;
+            color: #0369a1;
+            background: linear-gradient(135deg, rgba(0, 242, 254, 0.14), rgba(124, 58, 237, 0.12));
+            border: 1px solid rgba(79, 172, 254, 0.28);
+            margin-bottom: 8px;
+        }
+
+        html[data-theme="dark"] .role-pill {
+            color: #7dd3fc;
+        }
+
+        .role-pill .ico {
+            font-size: 15px;
+        }
+
+        .hours-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-muted);
+            padding: 4px 12px;
+            border-radius: 999px;
+            background: var(--surface-soft);
+            border: 1px solid var(--border-light);
+        }
+
+        .hours-badge .ico {
+            font-size: 13px;
+            color: #0284c7;
+        }
+
+        .contact-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 18px;
+        }
+
+        .contact-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 11px 14px;
+            background: var(--surface-soft);
+            border: 1px solid var(--border-light);
+            border-radius: 18px;
+            text-decoration: none;
+            color: inherit;
+            transition: all 0.22s ease;
+        }
+
+        .contact-row:hover {
+            background: var(--surface-hover);
+            border-color: #38bdf8;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px -8px rgba(2, 132, 199, 0.18);
+        }
+
+        .contact-row:active {
+            transform: scale(0.99);
+        }
+
+        .row-start {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            min-width: 0;
+        }
+
+        .row-icon {
+            width: 42px;
+            height: 42px;
+            border-radius: 13px;
+            background: linear-gradient(135deg, var(--icon-dark-1), var(--icon-dark-2));
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 17px;
+            flex-shrink: 0;
+            transition: all 0.22s ease;
+        }
+
+        .contact-row:hover .row-icon {
+            background: var(--ai-gradient);
+            color: #070b1e;
+        }
+
+        .row-text {
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+        }
+
+        .row-label {
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--text-muted);
+        }
+
+        .row-value {
+            font-size: 13.5px;
+            font-weight: 700;
+            color: var(--text-main);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            direction: ltr;
+            text-align: left;
+        }
+
+        html[dir="rtl"] .row-value {
+            text-align: right;
+        }
+
+        .row-end-icon {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: var(--card-bg);
+            border: 1px solid var(--border-light);
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 13px;
+            flex-shrink: 0;
+        }
+
+        .social-row {
+            display: flex;
+            justify-content: center;
+            gap: 14px;
+            margin-bottom: 18px;
+        }
+
+        .social-circle {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #ffffff;
+            font-size: 21px;
+            text-decoration: none;
+            box-shadow: 0 6px 14px rgba(15, 23, 42, 0.15);
+            transition: transform 0.22s ease, box-shadow 0.22s ease;
+        }
+
+        .social-circle:hover {
+            transform: translateY(-3px) scale(1.06);
+            box-shadow: 0 10px 20px rgba(15, 23, 42, 0.22);
+        }
+
+        .social-circle:active {
+            transform: scale(0.95);
+        }
+
+        .bg-wa { background: linear-gradient(135deg, #25D366, #128C7E); }
+        .bg-ig { background: linear-gradient(135deg, #833AB4, #FD1D1D, #F56040); }
+        .bg-fb { background: linear-gradient(135deg, #1877F2, #0B51A8); }
+        .bg-map { background: linear-gradient(135deg, #0284c7, #7c3aed); }
+
+        /* شريط الأدوات السفلي: رمز QR، حفظ الرقم، نسخ الرابط، وأوقات العمل في الأسبوع */
+        .utility-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 7px;
+            background: var(--surface-soft);
+            padding: 10px 7px;
+            border-radius: 20px;
+            border: 1px solid var(--border-light);
+        }
+
+        .util-btn {
+            background: transparent;
+            border: none;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+            cursor: pointer;
+            color: var(--text-main);
+        }
+
+        .util-icon {
+            width: 42px;
+            height: 42px;
+            border-radius: 13px;
+            background: var(--card-bg);
+            border: 1px solid var(--border-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 17px;
+            color: var(--text-main);
+            transition: all 0.2s ease;
+        }
+
+        .util-btn:hover .util-icon {
+            background: var(--ai-gradient);
+            color: #070b1e;
+            border-color: transparent;
+        }
+
+        .util-btn:active .util-icon {
+            transform: scale(0.95);
+        }
+
+        .util-text {
+            font-size: 10px;
+            font-weight: 700;
+            color: var(--text-muted);
+            text-align: center;
+            line-height: 1.25;
+        }
+
+        .card-footer {
+            background: linear-gradient(135deg, #7c3aed 0%, #2563eb 52%, #00f2fe 100%);
+            padding: 18px 22px;
+            border-top-left-radius: 50% 18px;
+            border-top-right-radius: 50% 18px;
+            text-align: center;
+            min-height: 52px;
+        }
+
+        /* نوافذ منبثقة (QR وأوقات العمل في الأسبوع) */
+        .modal-backdrop {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(7, 11, 30, 0.82);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            z-index: 100;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            opacity: 0;
+            transition: opacity 0.25s ease;
+        }
+
+        .modal-backdrop.open {
+            display: flex;
+            opacity: 1;
+        }
+
+        .modal-box {
+            background: var(--card-bg);
+            width: 100%;
+            max-width: 350px;
+            border-radius: 26px;
+            padding: 22px;
+            text-align: center;
+            position: relative;
+            border: 1px solid var(--border-light);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.35);
+            transform: scale(0.94);
+            transition: transform 0.25s ease;
+        }
+
+        .modal-backdrop.open .modal-box {
+            transform: scale(1);
+        }
+
+        .qr-frame {
+            width: 205px;
+            height: 205px;
+            margin: 14px auto;
+            padding: 10px;
+            border-radius: 18px;
+            background: #ffffff;
+            border: 1.5px dashed #94a3b8;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .qr-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            border-radius: 10px;
+        }
+
+        /* جدول أوقات العمل الأسبوعي */
+        .schedule-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin: 14px 0 16px;
+            text-align: start;
+        }
+
+        .schedule-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 9px 12px;
+            border-radius: 12px;
+            background: var(--surface-soft);
+            border: 1px solid var(--border-light);
+            font-size: 12.5px;
+        }
+
+        .schedule-day {
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        .schedule-time {
+            font-weight: 700;
+            color: #0284c7;
+            direction: ltr;
+        }
+
+        html[data-theme="dark"] .schedule-time {
+            color: #38bdf8;
+        }
+
+        .schedule-closed {
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        .modal-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .qr-download-link {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            width: 100%;
+            padding: 10px 14px;
+            border-radius: 999px;
+            background: var(--ai-gradient);
+            color: #070b1e;
+            font-weight: 800;
+            font-size: 13px;
+            text-decoration: none;
+        }
+
+        .modal-close-btn {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid var(--border-light);
+            border-radius: 999px;
+            background: var(--surface-soft);
+            color: var(--text-main);
+            font-weight: 700;
+            font-size: 13px;
+            cursor: pointer;
+        }
+
+        .toast-banner {
+            position: fixed;
+            bottom: 26px;
+            left: 50%;
+            transform: translateX(-50%) translateY(90px);
+            background: #090e24;
+            color: #ffffff;
+            padding: 11px 20px;
+            border-radius: 999px;
+            font-size: 12.5px;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.3);
+            z-index: 200;
+            transition: transform 0.3s ease;
+            white-space: nowrap;
+        }
+
+        .toast-banner.visible {
+            transform: translateX(-50%) translateY(0);
+        }
+    </style>
+</head>
+<body>
+
+<div class="card-shell">
+    <!-- الهيدر العلوي -->
+    <header class="hero-header">
+        <div class="top-bar">
+            <button class="top-save-btn" onclick="saveContact()" id="btn-top-save">
+                <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+                    <circle cx="9" cy="7" r="4"/>
+                    <line x1="19" y1="8" x2="19" y2="14"/>
+                    <line x1="22" y1="11" x2="16" y2="11"/>
+                </svg>
+                <span data-i18n="saveTop">Enregistrer le contact</span>
+            </button>
+
+            <div class="top-controls">
+                <button class="theme-toggle-btn" onclick="toggleTheme()" aria-label="Theme" title="Theme">
+                    <svg class="ico" id="themeIconSun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="5"/>
+                        <line x1="12" y1="1" x2="12" y2="3"/>
+                        <line x1="12" y1="21" x2="12" y2="23"/>
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+                        <line x1="1" y1="12" x2="3" y2="12"/>
+                        <line x1="21" y1="12" x2="23" y2="12"/>
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+                    </svg>
+                    <svg class="ico" id="themeIconMoon" style="display:none;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+                    </svg>
+                </button>
+
+                <div class="lang-switcher" role="group" aria-label="Language">
+                    <button class="lang-btn active" data-lang="fr" onclick="setLanguage('fr')">FR</button>
+                    <button class="lang-btn" data-lang="ar" onclick="setLanguage('ar')">عربي</button>
+                    <button class="lang-btn" data-lang="en" onclick="setLanguage('en')">EN</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- صورة المحامي Logo.jpg (بدون شارة التحقق) -->
+        <div class="avatar-box">
+            <div class="avatar-ring">
+                <img src="Logo.jpg" alt="MNB - Avocat" class="avatar-img">
+            </div>
+        </div>
+
+        <div class="wave-bottom">
+            <svg viewBox="0 0 1440 120" preserveAspectRatio="none">
+                <path class="wave-path" d="M0,40 C360,125 1080,-25 1440,55 L1440,120 L0,120 Z"></path>
+            </svg>
+        </div>
+    </header>
+
+    <!-- المحتوى الرئيسي -->
+    <main class="card-body">
+        <div class="identity-block">
+            <h1 class="name-heading">MNB</h1>
+            <div class="role-pill">
+                <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 3v18"/>
+                    <path d="M5 7h14"/>
+                    <path d="M5 7l-3 7h6l-3-7z"/>
+                    <path d="M19 7l-3 7h6l-3-7z"/>
+                    <path d="M8 21h8"/>
+                </svg>
+                <span data-i18n="role">Avocat</span>
+            </div>
+            <div>
+                <span class="hours-badge">
+                    <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10"/>
+                        <polyline points="12 6 12 12 16 14"/>
+                    </svg>
+                    <span data-i18n="hoursText">Lun–Ven : 09:00 – 17:00</span>
+                </span>
+            </div>
+        </div>
+
+        <!-- صفوف الاتصال المباشر الأربعة -->
+        <div class="contact-stack">
+            <a href="tel:+212780636729" class="contact-row">
+                <div class="row-start">
+                    <div class="row-icon">
+                        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+                        </svg>
+                    </div>
+                    <div class="row-text">
+                        <span class="row-label" data-i18n="phoneLabel">Téléphone</span>
+                        <span class="row-value">0780636729</span>
+                    </div>
+                </div>
+                <span class="row-end-icon">
+                    <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="9 18 15 12 9 6"/>
+                    </svg>
+                </span>
+            </a>
+
+            <a href="mailto:mnb1nizar@gmail.com" class="contact-row">
+                <div class="row-start">
+                    <div class="row-icon">
+                        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="2" y="4" width="20" height="16" rx="2"/>
+                            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+                        </svg>
+                    </div>
+                    <div class="row-text">
+                        <span class="row-label" data-i18n="emailLabel">E-mail</span>
+                        <span class="row-value">mnb1nizar@gmail.com</span>
+                    </div>
+                </div>
+                <span class="row-end-icon">
+                    <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="9 18 15 12 9 6"/>
+                    </svg>
+                </span>
+            </a>
+
+            <a href="https://maps.apple/p/YHqB7UqWynbAqG" target="_blank" rel="noopener noreferrer" class="contact-row">
+                <div class="row-start">
+                    <div class="row-icon">
+                        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                            <circle cx="12" cy="10" r="3"/>
+                        </svg>
+                    </div>
+                    <div class="row-text">
+                        <span class="row-label" data-i18n="locationLabel">Localisation du cabinet</span>
+                        <span class="row-value" data-i18n="locationValue">Voir sur la carte</span>
+                    </div>
+                </div>
+                <span class="row-end-icon">
+                    <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+                        <polyline points="15 3 21 3 21 9"/>
+                        <line x1="10" y1="14" x2="21" y2="3"/>
+                    </svg>
+                </span>
+            </a>
+
+            <a href="https://wa.me/212780636729" target="_blank" rel="noopener noreferrer" class="contact-row">
+                <div class="row-start">
+                    <div class="row-icon" style="background: linear-gradient(135deg, #128C7E, #25D366);">
+                        <svg class="ico" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M20.52 3.48A11.82 11.82 0 0 0 12.07 0C5.5 0 .16 5.34.16 11.91c0 2.1.55 4.15 1.59 5.96L0 24l6.3-1.65a11.87 11.87 0 0 0 5.77 1.47h.01c6.57 0 11.91-5.34 11.91-11.91 0-3.18-1.24-6.17-3.47-8.43zM12.08 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.9 7c0 5.45-4.44 9.89-9.91 9.89zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.11 3.22 5.11 4.52.71.31 1.27.49 1.71.63.72.23 1.37.2 1.89.12.58-.09 1.76-.72 2.01-1.41.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35z"/>
+                        </svg>
+                    </div>
+                    <div class="row-text">
+                        <span class="row-label">WhatsApp</span>
+                        <span class="row-value">0780636729</span>
+                    </div>
+                </div>
+                <span class="row-end-icon">
+                    <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+                    </svg>
+                </span>
+            </a>
+        </div>
+
+        <!-- أيقونات التواصل الاجتماعي -->
+        <div class="social-row">
+            <a href="https://wa.me/212780636729" target="_blank" rel="noopener noreferrer" class="social-circle bg-wa" aria-label="WhatsApp" title="WhatsApp">
+                <svg class="ico" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M20.52 3.48A11.82 11.82 0 0 0 12.07 0C5.5 0 .16 5.34.16 11.91c0 2.1.55 4.15 1.59 5.96L0 24l6.3-1.65a11.87 11.87 0 0 0 5.77 1.47h.01c6.57 0 11.91-5.34 11.91-11.91 0-3.18-1.24-6.17-3.47-8.43zM12.08 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.9 7c0 5.45-4.44 9.89-9.91 9.89zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.11 3.22 5.11 4.52.71.31 1.27.49 1.71.63.72.23 1.37.2 1.89.12.58-.09 1.76-.72 2.01-1.41.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35z"/>
+                </svg>
+            </a>
+
+            <a href="https://www.instagram.com/nizar___mnb?fqnt=MTd5NHBkc3JiY2k3bw%3D%3D&utm_source=qr" target="_blank" rel="noopener noreferrer" class="social-circle bg-ig" aria-label="Instagram" title="Instagram">
+                <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+                    <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+                </svg>
+            </a>
+
+            <a href="https://www.facebook.com/share/19f9ySjZWQ/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" class="social-circle bg-fb" aria-label="Facebook" title="Facebook">
+                <svg class="ico" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>
+                </svg>
+            </a>
+
+            <a href="https://maps.apple/p/YHqB7UqWynbAqG" target="_blank" rel="noopener noreferrer" class="social-circle bg-map" aria-label="Maps" title="Maps">
+                <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                    <polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/>
+                    <line x1="8" y1="2" x2="8" y2="18"/>
+                    <line x1="16" y1="6" x2="16" y2="22"/>
+                </svg>
+            </a>
+        </div>
+
+        <!-- شريط الأدوات السفلي (بدون زر الشاشة الرئيسية، ومع زر أوقات العمل في الأسبوع) -->
+        <div class="utility-grid">
+            <button class="util-btn" onclick="openQrModal()">
+                <span class="util-icon">
+                    <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="3" width="7" height="7"/>
+                        <rect x="14" y="3" width="7" height="7"/>
+                        <rect x="3" y="14" width="7" height="7"/>
+                        <rect x="14" y="14" width="3" height="3"/>
+                        <line x1="21" y1="14" x2="21" y2="21"/>
+                        <line x1="14" y1="21" x2="21" y2="21"/>
+                    </svg>
+                </span>
+                <span class="util-text" data-i18n="qrBtn">Code QR</span>
+            </button>
+
+            <button class="util-btn" onclick="saveContact()">
+                <span class="util-icon">
+                    <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+                        <circle cx="9" cy="7" r="4"/>
+                        <line x1="19" y1="8" x2="19" y2="14"/>
+                        <line x1="22" y1="11" x2="16" y2="11"/>
+                    </svg>
+                </span>
+                <span class="util-text" data-i18n="saveBtn">Ajouter</span>
+            </button>
+
+            <button class="util-btn" onclick="copyPageLink()">
+                <span class="util-icon">
+                    <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
+                        <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
+                    </svg>
+                </span>
+                <span class="util-text" data-i18n="copyBtn">Copier lien</span>
+            </button>
+
+            <!-- زر أوقات العمل في الأسبوع -->
+            <button class="util-btn" onclick="openScheduleModal()">
+                <span class="util-icon">
+                    <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                        <line x1="16" y1="2" x2="16" y2="6"/>
+                        <line x1="8" y1="2" x2="8" y2="6"/>
+                        <line x1="3" y1="10" x2="21" y2="10"/>
+                        <polyline points="12 14 12 17 14 18"/>
+                    </svg>
+                </span>
+                <span class="util-text" data-i18n="scheduleBtn">Horaires</span>
+            </button>
+        </div>
+    </main>
+
+    <!-- الفوتر المنحني بتدرج لوني -->
+    <footer class="card-footer"></footer>
+</div>
+
+<!-- نافذة عرض وتحميل qr.jpg -->
+<div class="modal-backdrop" id="qrModal" onclick="if(event.target===this) closeQrModal()">
+    <div class="modal-box">
+        <h3 style="font-size: 18px; font-weight: 800; margin-bottom: 4px;" data-i18n="qrTitle">Scanner le Code QR</h3>
+        <p style="font-size: 12.5px; color: var(--text-muted);" data-i18n="qrSubtitle">Accès rapide aux coordonnées de Maître MNB</p>
+        <div class="qr-frame">
+            <img src="qr.jpg" alt="QR Code MNB">
+        </div>
+        <div class="modal-actions">
+            <a href="qr.jpg" download="MNB_QR.jpg" class="qr-download-link">
+                <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                    <polyline points="7 10 12 15 17 10"/>
+                    <line x1="12" y1="15" x2="12" y2="3"/>
+                </svg>
+                <span data-i18n="downloadQr">Télécharger qr.jpg</span>
+            </a>
+            <button class="modal-close-btn" onclick="closeQrModal()" data-i18n="closeBtn">Fermer</button>
+        </div>
+    </div>
+</div>
+
+<!-- نافذة أوقات العمل في الأسبوع -->
+<div class="modal-backdrop" id="scheduleModal" onclick="if(event.target===this) closeScheduleModal()">
+    <div class="modal-box">
+        <h3 style="font-size: 18px; font-weight: 800; margin-bottom: 4px;" data-i18n="scheduleTitle">Horaires de la semaine</h3>
+        <p style="font-size: 12.5px; color: var(--text-muted);" data-i18n="scheduleSubtitle">Disponibilités du cabinet MNB</p>
+        <div class="schedule-list" id="scheduleList"></div>
+        <button class="modal-close-btn" onclick="closeScheduleModal()" data-i18n="closeBtn">Fermer</button>
+    </div>
+</div>
+
+<!-- إشعار تأكيد الحفظ أو النسخ -->
+<div class="toast-banner" id="toastBanner">
+    <svg class="ico" style="color: var(--ai-cyan);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+        <polyline points="22 4 12 14.01 9 11.01"/>
+    </svg>
+    <span id="toastText"></span>
+</div>
+
+<script>
+    const weeklySchedule = {
+        fr: [
+            { day: "Lundi", time: "09:00 – 17:00", closed: false },
+            { day: "Mardi", time: "09:00 – 17:00", closed: false },
+            { day: "Mercredi", time: "09:00 – 17:00", closed: false },
+            { day: "Jeudi", time: "09:00 – 17:00", closed: false },
+            { day: "Vendredi", time: "09:00 – 17:00", closed: false },
+            { day: "Samedi", time: "Fermé", closed: true },
+            { day: "Dimanche", time: "Fermé", closed: true }
+        ],
+        ar: [
+            { day: "الإثنين", time: "09:00 – 17:00", closed: false },
+            { day: "الثلاثاء", time: "09:00 – 17:00", closed: false },
+            { day: "الأربعاء", time: "09:00 – 17:00", closed: false },
+            { day: "الخميس", time: "09:00 – 17:00", closed: false },
+            { day: "الجمعة", time: "09:00 – 17:00", closed: false },
+            { day: "السبت", time: "مغلق", closed: true },
+            { day: "الأحد", time: "مغلق", closed: true }
+        ],
+        en: [
+            { day: "Monday", time: "09:00 – 17:00", closed: false },
+            { day: "Tuesday", time: "09:00 – 17:00", closed: false },
+            { day: "Wednesday", time: "09:00 – 17:00", closed: false },
+            { day: "Thursday", time: "09:00 – 17:00", closed: false },
+            { day: "Friday", time: "09:00 – 17:00", closed: false },
+            { day: "Saturday", time: "Closed", closed: true },
+            { day: "Sunday", time: "Closed", closed: true }
+        ]
+    };
+
+    const translations = {
+        fr: {
+            dir: "ltr",
+            title: "MNB | Avocat - Carte NFC Digitale",
+            saveTop: "Enregistrer le contact",
+            role: "Avocat",
+            hoursText: "Lun–Ven : 09:00 – 17:00",
+            phoneLabel: "Téléphone",
+            emailLabel: "E-mail",
+            locationLabel: "Localisation du cabinet",
+            locationValue: "Voir sur la carte",
+            qrBtn: "Code QR",
+            saveBtn: "Ajouter",
+            copyBtn: "Copier lien",
+            scheduleBtn: "Horaires",
+            qrTitle: "Scanner le Code QR",
+            qrSubtitle: "Accès rapide aux coordonnées de Maître MNB",
+            downloadQr: "Télécharger qr.jpg",
+            scheduleTitle: "Horaires de la semaine",
+            scheduleSubtitle: "Disponibilités du cabinet MNB",
+            closeBtn: "Fermer",
+            toastSaved: "Contact enregistré avec le lien de la page !",
+            toastCopied: "Lien de la carte copié !"
+        },
+        ar: {
+            dir: "rtl",
+            title: "MNB | محامي - بطاقة NFC الرقمية",
+            saveTop: "حفظ جهة الاتصال",
+            role: "محامي",
+            hoursText: "الإثنين – الجمعة: 09:00 – 17:00",
+            phoneLabel: "رقم الهاتف",
+            emailLabel: "البريد الإلكتروني",
+            locationLabel: "موقع المكتب",
+            locationValue: "عرض على الخريطة",
+            qrBtn: "رمز QR",
+            saveBtn: "حفظ الرقم",
+            copyBtn: "نسخ الرابط",
+            scheduleBtn: "أوقات العمل",
+            qrTitle: "امسح رمز الاستجابة السريعة",
+            qrSubtitle: "للوصول السريع لبيانات المحامي MNB",
+            downloadQr: "تحميل qr.jpg",
+            scheduleTitle: "أوقات العمل في الأسبوع",
+            scheduleSubtitle: "مواعيد استقبال مكتب MNB",
+            closeBtn: "إغلاق",
+            toastSaved: "تم حفظ جهة الاتصال مع رابط الصفحة!",
+            toastCopied: "تم نسخ رابط الصفحة بنجاح!"
+        },
+        en: {
+            dir: "ltr",
+            title: "MNB | Lawyer - Digital NFC Card",
+            saveTop: "Save Contact",
+            role: "Lawyer",
+            hoursText: "Mon–Fri: 09:00 – 17:00",
+            phoneLabel: "Phone",
+            emailLabel: "Email",
+            locationLabel: "Office Location",
+            locationValue: "View on Maps",
+            qrBtn: "QR Code",
+            saveBtn: "Save",
+            copyBtn: "Copy Link",
+            scheduleBtn: "Hours",
+            qrTitle: "Scan QR Code",
+            qrSubtitle: "Instant access to MNB Lawyer contact details",
+            downloadQr: "Download qr.jpg",
+            scheduleTitle: "Weekly Working Hours",
+            scheduleSubtitle: "MNB office availability",
+            closeBtn: "Close",
+            toastSaved: "Contact saved with page link!",
+            toastCopied: "Page link copied to clipboard!"
+        }
+    };
+
+    let currentLang = "fr";
+
+    function renderSchedule(lang) {
+        const container = document.getElementById("scheduleList");
+        container.innerHTML = "";
+        weeklySchedule[lang].forEach(item => {
+            const row = document.createElement("div");
+            row.className = "schedule-item";
+            row.innerHTML = `
+                <span class="schedule-day">${item.day}</span>
+                <span class="${item.closed ? "schedule-closed" : "schedule-time"}">${item.time}</span>
+            `;
+            container.appendChild(row);
+        });
+    }
+
+    function setLanguage(lang) {
+        currentLang = lang;
+        const t = translations[lang];
+        document.documentElement.lang = lang;
+        document.documentElement.dir = t.dir;
+        document.title = t.title;
+
+        document.querySelectorAll("[data-i18n]").forEach(el => {
+            const key = el.getAttribute("data-i18n");
+            if (t[key]) el.textContent = t[key];
+        });
+
+        document.querySelectorAll(".lang-btn").forEach(btn => {
+            btn.classList.toggle("active", btn.getAttribute("data-lang") === lang);
+        });
+
+        renderSchedule(lang);
+    }
+
+    function toggleTheme() {
+        const htmlEl = document.documentElement;
+        const isDark = htmlEl.getAttribute("data-theme") === "dark";
+        const nextTheme = isDark ? "light" : "dark";
+        htmlEl.setAttribute("data-theme", nextTheme);
+        document.getElementById("themeIconSun").style.display = nextTheme === "dark" ? "none" : "inline-block";
+        document.getElementById("themeIconMoon").style.display = nextTheme === "dark" ? "inline-block" : "none";
+    }
+
+    function showToast(msg) {
+        const banner = document.getElementById("toastBanner");
+        document.getElementById("toastText").textContent = msg;
+        banner.classList.add("visible");
+        setTimeout(() => banner.classList.remove("visible"), 3000);
+    }
+
+    function saveContact() {
+        const pageUrl = window.location.href;
+        const roleTitle = translations[currentLang].role;
+        const vcardLines = [
+            "BEGIN:VCARD",
+            "VERSION:3.0",
+            "FN:MNB - " + roleTitle,
+            "N:MNB;;;;",
+            "TITLE:" + roleTitle,
+            "TEL;TYPE=CELL,VOICE:+212780636729",
+            "TEL;TYPE=WORK,MSG:+212780636729",
+            "EMAIL;TYPE=PREF,INTERNET:mnb1nizar@gmail.com",
+            "URL;TYPE=PREF:" + pageUrl,
+            "URL;TYPE=MAP:https://maps.apple/p/YHqB7UqWynbAqG",
+            "X-SOCIALPROFILE;TYPE=instagram:https://www.instagram.com/nizar___mnb?fqnt=MTd5NHBkc3JiY2k3bw%3D%3D&utm_source=qr",
+            "X-SOCIALPROFILE;TYPE=facebook:https://www.facebook.com/share/19f9ySjZWQ/?mibextid=wwXIfr",
+            "NOTE:Carte NFC Digitale (MNB) - " + pageUrl,
+            "END:VCARD"
+        ];
+
+        const blob = new Blob([vcardLines.join("\r\n")], { type: "text/vcard;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "MNB_Avocat.vcf";
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+
+        showToast(translations[currentLang].toastSaved);
+    }
+
+    function copyPageLink() {
+        const url = window.location.href;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(url).then(() => showToast(translations[currentLang].toastCopied));
+        } else {
+            const temp = document.createElement("input");
+            temp.value = url;
+            document.body.appendChild(temp);
+            temp.select();
+            document.execCommand("copy");
+            document.body.removeChild(temp);
+            showToast(translations[currentLang].toastCopied);
+        }
+    }
+
+    function openQrModal() {
+        document.getElementById("qrModal").classList.add("open");
+    }
+
+    function closeQrModal() {
+        document.getElementById("qrModal").classList.remove("open");
+    }
+
+    function openScheduleModal() {
+        renderSchedule(currentLang);
+        document.getElementById("scheduleModal").classList.add("open");
+    }
+
+    function closeScheduleModal() {
+        document.getElementById("scheduleModal").classList.remove("open");
+    }
+
+    document.addEventListener("keydown", function(event) {
+        if (event.key === "Escape") {
+            closeQrModal();
+            closeScheduleModal();
+        }
+    });
+
+    renderSchedule(currentLang);
+</script>
+
+</body>
+</html>
